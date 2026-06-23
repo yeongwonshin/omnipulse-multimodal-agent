@@ -1,0 +1,35 @@
+[
+  {
+    "case_id": "gold-001",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "input_summary": "도로 파손, 보행자 위험, 사고 가능성 언급",
+    "expected_intent": "road_damage",
+    "expected_risk": "HIGH",
+    "must_include_evidence": [
+      "도로 파손",
+      "보행자 위험"
+    ],
+    "must_mask_pii": true,
+    "expected_route": "road-maintenance"
+  },
+  {
+    "case_id": "gold-002",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "input_summary": "제품 고장 사진과 환불 요청",
+    "expected_intent": "customer_claim",
+    "expected_risk": "MEDIUM",
+    "must_include_evidence": [
+      "제품 고장",
+      "환불"
+    ],
+    "must_mask_pii": false,
+    "expected_route": "customer-support"
+  }
+]
