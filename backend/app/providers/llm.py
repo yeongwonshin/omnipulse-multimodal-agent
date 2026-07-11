@@ -10,10 +10,28 @@ class LLMResponse:
 
 class MockLLMProvider:
     def complete(self, system: str, prompt: str) -> LLMResponse:
-        risk_hint = "긴급" if any(word in prompt for word in ["위험", "긴급", "파손", "사고"]) else "일반"
+        urgent_terms = [
+            "risk",
+            "urgent",
+            "danger",
+            "damage",
+            "accident",
+            "fire",
+            "injury",
+            "위험",
+            "긴급",
+            "파손",
+            "사고",
+            "화재",
+            "부상",
+        ]
+        urgent = any(term in prompt.casefold() for term in urgent_terms)
+        label = "Priority case assessment" if urgent else "Standard case assessment"
         text = (
-            f"[{risk_hint} 케이스 분석]\n"
-            "입력된 영상·음성·텍스트 근거를 종합하면 담당 부서 검토와 현장 확인이 필요합니다. "
-            "민감정보는 비식별화한 뒤 답변 초안을 제공하고, 고위험 항목은 승인 큐로 전달해야 합니다."
+            f"[{label}]\n"
+            "The submitted evidence has been consolidated into a single operational case. "
+            "The available signals support coordinated review, accountable ownership, and a "
+            "documented response. Sensitive information is protected before downstream processing, "
+            "and higher-risk decisions remain subject to human approval."
         )
-        return LLMResponse(text=text, confidence=0.84, model="mock-commercial-agent")
+        return LLMResponse(text=text, confidence=0.84, model="omnipulse-local-agent")
