@@ -1,45 +1,44 @@
 # Commercialization Strategy
 
-## 추천 진입 시장: 공공기관·기업 민원/CS 자동화
+## Recommended Entry Market: Public-Sector and Enterprise Complaint/Support Automation
 
-영상·음성·텍스트가 함께 들어오는 업무는 처리 비용이 높고, 담당자의 주관적 판단에 의존하기 쉽습니다. OmniPulse는 복합 입력을 한 케이스로 정리하고, 근거와 다음 조치를 자동으로 제시하므로 바로 비용 절감 효과를 보여주기 좋습니다.
+Workflows that combine video, audio, and text are expensive to process and often depend on subjective judgment by individual staff members. OmniPulse consolidates these inputs into a single case and automatically presents supporting evidence and recommended next actions, making operational cost savings easy to demonstrate.
 
-## 초기 고객 제안서 메시지
+## Initial Customer Proposal Message
 
-> “영상, 녹취, 민원 텍스트를 한 번에 분석해 담당자 배정과 답변 초안을 자동 생성합니다. 민감정보는 비식별화하고, 모든 판단 근거를 감사 로그로 남깁니다.”
+> "Analyze video, call recordings, and complaint text together to automatically assign the responsible team and generate a response draft. Sensitive information is de-identified, and the evidence behind every decision is preserved in an audit log."
 
-## PoC 패키지
+## Proof-of-Concept Package
 
-- 기간: 4주
-- 범위: 고객사 과거 케이스 1,000건, 정책문서 100개 이하
-- 제공: 자동 분류, 요약, 답변 초안, 위험도, 대시보드
-- 성공 기준:
-  - 자동 분류 Top-1 정확도 80% 이상
-  - 처리시간 40% 이상 감소
-  - 답변 초안 채택률 50% 이상
-  - 고위험 케이스 누락률 5% 이하
+- Duration: four weeks.
+- Scope: up to 1,000 historical customer cases and 100 policy documents.
+- Deliverables: automated classification, summarization, response drafts, risk scoring, and an operations dashboard.
+- Success criteria:
+  - At least 80% Top-1 classification accuracy.
+  - At least 40% reduction in handling time.
+  - At least 50% response-draft acceptance rate.
+  - No more than 5% missed high-risk cases.
 
-## 가격 예시
+## Example Pricing
 
-| 플랜 | 가격 | 대상 |
+| Plan | Price | Intended Customer |
 |---|---:|---|
-| Starter | 월 49만 원 | 소규모 팀, 월 2,000건 |
-| Business | 월 199만 원 | 부서 단위, 월 20,000건 |
-| Enterprise | 별도 견적 | SSO, 온프레미스, 전용 모델 |
+| Starter | KRW 490,000/month | Small teams, up to 2,000 cases per month |
+| Business | KRW 1,990,000/month | Department-level use, up to 20,000 cases per month |
+| Enterprise | Custom quote | SSO, on-premises deployment, and dedicated models |
 
-## 매출 확장 포인트
+## Revenue Expansion Opportunities
 
-- 영상/음성 처리량 기반 usage 과금
-- 기관별 정책문서 인덱싱 비용
-- 온프레미스 구축비
-- 커스텀 워크플로 연동비
-- 프리미엄 모델 라우팅 비용
+- Usage-based pricing for video and audio processing volume.
+- Fees for indexing organization-specific policy documents.
+- On-premises deployment fees.
+- Custom workflow integration fees.
+- Premium model-routing fees.
 
-## 경쟁 우위
+## Competitive Advantages
 
-- 텍스트 챗봇이 아닌 멀티모달 업무 Agent
-- 근거 기반 Evidence Graph 제공
-- Human Review와 감사 로그 중심 설계
-- 모델 provider 교체 가능
-- 공공기관/금융/의료 등 규제 산업에 맞는 보안 구조
-
+- A multimodal operational agent rather than a text-only chatbot.
+- Evidence Graphs that connect decisions to source material.
+- Human review and audit logs as first-class product capabilities.
+- Replaceable model providers that reduce vendor lock-in.
+- A security architecture suitable for regulated industries such as the public sector, finance, and healthcare.
