@@ -1,7 +1,7 @@
 [project]
 name = "omnipulse-backend"
-version = "0.1.0"
-description = "FastAPI backend for OmniPulse Multimodal Agent"
+version = "1.0.0"
+description = "OmniPulse multimodal case intelligence API"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.111.0",
