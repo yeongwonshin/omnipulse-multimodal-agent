@@ -1,70 +1,69 @@
 # Product Specification
 
-## 제품명
+## Product Name
 
 **OmniPulse Multimodal Agent**
 
-## 한 줄 설명
+## One-Line Description
 
-영상·음성·텍스트를 동시에 이해하여 복합 업무 케이스를 자동 분석하고, 근거 기반 의사결정과 업무 실행까지 연결하는 멀티모달 Agent SaaS.
+A multimodal agent SaaS platform that understands video, audio, and text together, automatically analyzes complex operational cases, and connects evidence-based decisions to executable workflows.
 
-## 핵심 고객
+## Primary Customers
 
-| 고객군 | Pain Point | OmniPulse 가치 |
+| Customer Segment | Pain Point | OmniPulse Value |
 |---|---|---|
-| 공공기관 민원부서 | 사진/영상/통화/텍스트가 분산되어 처리 지연 | 민원 자동 분류, 위험도 산정, 담당부서 라우팅 |
-| 콜센터/CS 조직 | 상담 녹취와 채팅, 이미지 증거가 따로 관리됨 | 고객 이슈 요약, 답변 초안, 보상/환불 정책 체크 |
-| 시설/안전관리 기업 | 현장 영상과 보고서 수동 확인 | 위험 징후 탐지, 긴급 알림, 조치 이력화 |
-| 교육/콘텐츠 기업 | 강의·회의·문서 요약 수작업 | 멀티모달 요약, 액션아이템, 지식베이스화 |
+| Public-sector complaint teams | Photos, videos, calls, and text are fragmented, delaying case handling | Automated complaint classification, risk scoring, and department routing |
+| Contact centers and customer-support organizations | Call recordings, chat logs, and image evidence are managed separately | Issue summaries, response drafts, and compensation/refund policy checks |
+| Facility and safety-management companies | Field videos and reports require manual review | Hazard detection, urgent alerts, and traceable action history |
+| Education and content companies | Lectures, meetings, and documents require manual summarization | Multimodal summaries, action items, and knowledge-base creation |
 
-## 핵심 사용자 시나리오
+## Core User Scenarios
 
-### 1. 민원 자동 접수
+### 1. Automated Complaint Intake
 
-사용자가 영상, 녹취, 텍스트 민원을 업로드하면 Agent가 다음을 수행합니다.
+When a user uploads a video, recording, and written complaint, the agent performs the following steps:
 
-1. 영상에서 장면, 객체, 위치 단서, 위험 신호 추출
-2. 음성에서 발화 내용, 감정/긴급성, 키워드 추출
-3. 텍스트에서 민원 의도, 요구사항, 주소/시간/대상 추출
-4. 모든 근거를 Evidence Graph로 통합
-5. 담당 부서와 우선순위 추천
-6. 답변 초안과 현장 출동 필요 여부 제시
+1. Extract scenes, objects, location clues, and hazard signals from the video.
+2. Extract speech content, sentiment or urgency, and keywords from the audio.
+3. Extract intent, requested actions, addresses, times, and involved entities from the text.
+4. Combine all supporting evidence in an Evidence Graph.
+5. Recommend the responsible department and priority.
+6. Generate a response draft and indicate whether an on-site response is required.
 
-### 2. 고객지원 자동화
+### 2. Customer-Support Automation
 
-제품 고장 영상을 고객이 업로드하고 상담 녹취가 추가되면 Agent가 제품군, 고장 증상, 보증 정책, 유사 케이스를 검색해 환불/교환/수리 안내 초안을 만듭니다.
+When a customer uploads a product-failure video and a support-call recording is added, the agent identifies the product category and failure symptoms, retrieves warranty policies and similar cases, and generates a draft explaining refund, replacement, or repair options.
 
-### 3. 현장 안전 점검
+### 3. Field Safety Inspection
 
-점검 영상, 작업자 음성 메모, 체크리스트를 함께 분석해 안전 위반 가능성과 즉시 조치 필요성을 산출합니다.
+The agent analyzes inspection video, worker voice notes, and checklists together to estimate the likelihood of safety violations and determine whether immediate action is required.
 
-## 제품 모듈
+## Product Modules
 
-| 모듈 | 설명 |
+| Module | Description |
 |---|---|
-| Intake Hub | 멀티채널 입력 수집: 웹, API, 이메일, 콜센터, 모바일 |
-| Media Processor | ASR/OCR/Vision/Video Scene 분석 |
-| Evidence Graph | 입력별 근거와 시간축을 구조화 |
-| Knowledge RAG | 매뉴얼, 법령, FAQ, 과거 케이스 검색 |
-| Agent Orchestrator | 판단, 계획, 도구 호출, 워크플로 생성 |
-| Policy Guard | 개인정보, 금칙어, 규정 위반, 권한 체크 |
-| Workflow Engine | 라우팅, 알림, 티켓 생성, 승인 큐 |
-| Ops Dashboard | 운영자 검토, 케이스 추적, KPI, 감사 로그 |
+| Intake Hub | Collects multichannel input from web, API, email, call center, and mobile sources |
+| Media Processor | Performs ASR, OCR, vision analysis, and video-scene analysis |
+| Evidence Graph | Structures source-specific evidence along a shared timeline |
+| Knowledge RAG | Retrieves manuals, regulations, FAQs, and historical cases |
+| Agent Orchestrator | Performs reasoning, planning, tool calls, and workflow generation |
+| Policy Guard | Checks personal information, prohibited content, regulatory constraints, and authorization |
+| Workflow Engine | Handles routing, notifications, ticket creation, and approval queues |
+| Ops Dashboard | Supports operator review, case tracking, KPIs, and audit logs |
 
-## 유료화 구조
+## Monetization Model
 
-- Starter: 월 49만 원, 월 2,000건, 단일 부서
-- Team: 월 199만 원, 월 20,000건, 부서 라우팅/지식베이스 포함
-- Enterprise: 연간 계약, SSO, 온프레미스, 전용 모델, 감사로그 장기보관
-- Usage Add-on: 영상/음성 분당 과금, 고성능 VLM 호출량 과금
+- Starter: KRW 490,000 per month, up to 2,000 cases, one department.
+- Team: KRW 1,990,000 per month, up to 20,000 cases, including department routing and a knowledge base.
+- Enterprise: annual contract with SSO, on-premises deployment, dedicated models, and long-term audit-log retention.
+- Usage add-on: per-minute video/audio processing and premium VLM usage.
 
-## 핵심 KPI
+## Core KPIs
 
-- 평균 케이스 처리시간 감소율
-- 자동 분류 정확도
-- Human Review 비율
-- 답변 초안 채택률
-- 긴급 케이스 탐지 Recall
-- 모델 호출 비용/건
-- 고객/시민 만족도
-
+- Reduction in average case-handling time.
+- Automated classification accuracy.
+- Human-review rate.
+- Response-draft acceptance rate.
+- Recall for urgent cases.
+- Model-call cost per case.
+- Customer or citizen satisfaction.
