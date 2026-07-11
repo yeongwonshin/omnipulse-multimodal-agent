@@ -1,44 +1,43 @@
 # Roadmap
 
-## Phase 1: Product-grade Prototype
+## Phase 1: Product-Grade Prototype
 
-- 멀티모달 intake
-- mock provider 기반 end-to-end demo
-- 케이스 대시보드
-- Evidence Graph
-- 기본 policy guard
-- Docker Compose 실행
+- Multimodal intake.
+- End-to-end demonstration using mock providers.
+- Case dashboard.
+- Evidence Graph.
+- Basic Policy Guard.
+- Docker Compose deployment.
 
 ## Phase 2: Real Model Integration
 
-- Whisper/Clova/Azure Speech ASR
-- GPT-4o/Gemini/Claude Vision 연결
-- pgvector 기반 RAG
-- 기관별 knowledge base 업로드
-- Human review queue
+- Whisper, Clova, or Azure Speech ASR.
+- GPT-4o, Gemini, or Claude Vision integration.
+- pgvector-based RAG.
+- Organization-specific knowledge-base uploads.
+- Human-review queue.
 
 ## Phase 3: Enterprise Readiness
 
-- SSO/SAML
-- RBAC
-- tenant별 encryption key
-- audit log retention
-- VPC/private deployment
-- SIEM 연동
+- SSO and SAML.
+- RBAC.
+- Tenant-specific encryption keys.
+- Audit-log retention.
+- VPC or private deployment.
+- SIEM integration.
 
 ## Phase 4: Vertical Solution Packs
 
-- 공공기관 민원팩
-- 콜센터 CS팩
-- 현장 안전팩
-- 회의/교육 분석팩
-- 보험/손해사정팩
+- Public-sector complaint-management pack.
+- Contact-center support pack.
+- Field-safety pack.
+- Meeting and education analysis pack.
+- Insurance claims-adjustment pack.
 
 ## Phase 5: Agent Marketplace
 
-- 고객사별 도구 커넥터
-- 워크플로 템플릿
-- Prompt/Policy versioning
-- 평가 데이터셋 관리
-- 모델 라우팅 최적화
-
+- Customer-specific tool connectors.
+- Workflow templates.
+- Prompt and Policy versioning.
+- Evaluation-dataset management.
+- Model-routing optimization.
