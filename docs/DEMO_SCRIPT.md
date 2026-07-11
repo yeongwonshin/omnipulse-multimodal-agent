@@ -1,31 +1,30 @@
 # Demo Script
 
-## 1분 피치
+## One-Minute Pitch
 
-“OmniPulse는 영상, 음성, 텍스트가 섞인 현실의 업무 요청을 하나의 케이스로 이해하는 멀티모달 Agent입니다. 단순 요약이 아니라 근거를 Evidence Graph로 남기고, 위험도 판단, 담당 부서 배정, 답변 초안, 워크플로 승인까지 연결합니다.”
+"OmniPulse is a multimodal agent that understands real-world work requests combining video, audio, and text as a single case. It goes beyond summarization by preserving evidence in an Evidence Graph and connecting risk assessment, department routing, response drafting, and workflow approval in one operational flow."
 
-## 데모 순서
+## Demo Flow
 
-1. 대시보드 접속
-2. 도로 파손 민원 텍스트 입력
-3. Agent 분석 실행
-4. Risk Level과 Review 필요 여부 확인
-5. Evidence Graph에서 텍스트/시스템/fusion 근거 확인
-6. 추천 액션: 긴급 검토, 담당 부서 배정, 답변 초안 확인
-7. API docs에서 파일 업로드 endpoint 소개
-8. 보안 문서에서 PII masking, audit trail 설명
+1. Open the dashboard.
+2. Enter a text report about road damage.
+3. Run the agent analysis.
+4. Review the risk level and whether human review is required.
+5. Inspect text, system, and fusion evidence in the Evidence Graph.
+6. Review recommended actions: urgent review, department assignment, and response draft.
+7. Introduce the file-upload endpoint in the API documentation.
+8. Explain PII masking and the audit trail using the security documentation.
 
-## 심사위원/고객 질문 대응
+## Responses to Common Evaluator or Customer Questions
 
-### Q. 그냥 ChatGPT에 파일 넣는 것과 다른 점은?
+### Q. How is this different from uploading files to ChatGPT?
 
-A. OmniPulse는 단일 대화가 아니라 업무 시스템입니다. 케이스, 근거, 권한, 정책, 감사 로그, 승인 큐, 담당자 라우팅이 포함되어 실제 조직 프로세스에 들어갈 수 있습니다.
+A. OmniPulse is an operational system, not a single conversation. It includes cases, evidence, authorization, policies, audit logs, approval queues, and owner routing, so it can be embedded in real organizational processes.
 
-### Q. 모델이 틀리면 어떻게 하나?
+### Q. What happens when the model is wrong?
 
-A. 고위험/저신뢰 케이스는 Human Review로 보내고, 모든 답변은 Evidence Graph와 정책문서 근거를 함께 표시합니다. 또한 golden dataset 기반 regression test를 운영합니다.
+A. High-risk or low-confidence cases are routed to human review, and every response displays its Evidence Graph and supporting policy documents. The system also runs regression tests against a golden dataset.
 
-### Q. 개인정보는 안전한가?
+### Q. Is personal information protected?
 
-A. 외부 모델 호출 전 마스킹하고, 원본 미디어와 파생 산출물을 분리 저장하며, 모든 조회와 모델 호출을 audit log로 남깁니다.
-
+A. Personal information is masked before external model calls. Original media and derived artifacts are stored separately, and every access event and model call is recorded in the audit log.
