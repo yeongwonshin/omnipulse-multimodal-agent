@@ -1,39 +1,38 @@
 # Deployment Runbook
 
-## 운영 환경 권장 구성
+## Recommended Production Environment
 
-- API: Kubernetes HPA, CPU 기반 autoscaling
-- Worker: queue length 기반 autoscaling
-- GPU Worker: ASR/VLM 전용 node pool
-- DB: managed PostgreSQL with PITR
-- Object Storage: S3 compatible bucket with lifecycle policy
-- Secrets: Vault, AWS Secrets Manager, GCP Secret Manager 중 하나
-- Observability: OpenTelemetry, Prometheus, Grafana, Loki
+- API: Kubernetes HPA with CPU-based autoscaling.
+- Workers: autoscaling based on queue length.
+- GPU workers: dedicated node pools for ASR and VLM workloads.
+- Database: managed PostgreSQL with point-in-time recovery (PITR).
+- Object storage: an S3-compatible bucket with lifecycle policies.
+- Secrets: Vault, AWS Secrets Manager, GCP Secret Manager, or an equivalent service.
+- Observability: OpenTelemetry, Prometheus, Grafana, and Loki.
 
-## 배포 전 체크리스트
+## Pre-Deployment Checklist
 
-1. `.env`의 `JWT_SECRET` 교체
-2. MinIO 대신 cloud object storage 연결
-3. `InMemoryCaseRepository`를 Postgres repository로 교체
-4. Vector store를 pgvector/Milvus/Weaviate/Pinecone 중 하나로 교체
-5. 모델 provider 키를 secret으로 주입
-6. CORS origin을 실제 도메인으로 제한
-7. 감사 로그 보관 정책 설정
-8. 백업/복구 테스트 수행
+1. Replace `JWT_SECRET` in `.env`.
+2. Connect cloud object storage instead of MinIO.
+3. Replace `InMemoryCaseRepository` with a PostgreSQL repository.
+4. Replace the vector store with pgvector, Milvus, Weaviate, or Pinecone.
+5. Inject model-provider credentials through a secrets manager.
+6. Restrict CORS origins to the production domains.
+7. Configure the audit-log retention policy.
+8. Test backup and recovery procedures.
 
-## 장애 대응
+## Incident Response
 
-| 증상 | 우선 확인 |
+| Symptom | Check First |
 |---|---|
-| 분석 지연 | Worker queue length, GPU worker 상태 |
-| 업로드 실패 | object storage permission, upload size limit |
-| 답변 품질 하락 | knowledge base index version, provider outage |
-| 비용 급증 | model routing policy, video length distribution |
-| 개인정보 노출 | PII masking logs, policy guard version |
+| Analysis delays | Worker queue length and GPU-worker health |
+| Upload failures | Object-storage permissions and upload-size limits |
+| Lower response quality | Knowledge-base index version and provider availability |
+| Unexpected cost increase | Model-routing policy and video-length distribution |
+| Personal information exposure | PII-masking logs and Policy Guard version |
 
 ## Rollback
 
-- API image tag를 이전 stable 버전으로 되돌림
-- Prompt/Policy version은 DB에서 active flag를 이전 버전으로 전환
-- Knowledge index는 immutable version 방식으로 보관 후 alias만 이동
-
+- Roll the API image tag back to the previous stable version.
+- Restore the previous Prompt/Policy version by changing its active flag in the database.
+- Keep knowledge indexes immutable and move only the active alias to the previous version.
