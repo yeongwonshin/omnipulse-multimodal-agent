@@ -1,6 +1,6 @@
 # Architecture
 
-## 전체 구조
+## System Overview
 
 ```mermaid
 flowchart LR
@@ -17,71 +17,70 @@ flowchart LR
     H --> L[Audit Log]
 ```
 
-## 요청 처리 단계
+## Request Processing Stages
 
 1. **Ingestion**
-   - 텍스트, 음성, 영상, 이미지, PDF/문서 파일 수집
-   - 파일 해시, MIME type, 크기, 업로드 주체 기록
-   - 원본 저장소와 처리용 파생 파일 분리
+   - Collect text, audio, video, images, PDFs, and document files.
+   - Record file hashes, MIME types, sizes, and upload principals.
+   - Separate original storage from derived files used for processing.
 
 2. **Pre-processing**
-   - 음성: ASR, speaker diarization, 감정/긴급 키워드
-   - 영상: keyframe 추출, scene segmentation, object/event caption
-   - 이미지/PDF: OCR, layout parsing, object detection
-   - 텍스트: PII masking, language detection, intent extraction
+   - Audio: ASR, speaker diarization, sentiment, and urgency keywords.
+   - Video: keyframe extraction, scene segmentation, and object/event captioning.
+   - Images/PDFs: OCR, layout parsing, and object detection.
+   - Text: PII masking, language detection, and intent extraction.
 
 3. **Multimodal Fusion**
-   - 시간축 기준으로 음성/영상 evidence 정렬
-   - 텍스트 민원/상담 메모와 교차검증
-   - confidence와 source provenance 보존
+   - Align audio and video evidence along a shared timeline.
+   - Cross-check evidence against complaint text and support notes.
+   - Preserve confidence scores and source provenance.
 
 4. **Knowledge Grounding**
-   - 기관 정책, FAQ, 법령, 제품 매뉴얼, 과거 케이스 검색
-   - 유사도, 최신성, 권한 scope 기반 re-ranking
+   - Search organizational policies, FAQs, regulations, product manuals, and historical cases.
+   - Re-rank results by similarity, recency, and authorization scope.
 
 5. **Agent Planning**
-   - 케이스 유형 분류
-   - 위험도 산정
-   - 추가 확인 질문 생성
-   - 담당자/부서 라우팅
-   - 답변 초안/조치 계획 생성
+   - Classify the case type.
+   - Assess the risk level.
+   - Generate follow-up questions when more information is required.
+   - Route the case to the appropriate owner or department.
+   - Generate a response draft and an action plan.
 
 6. **Policy Guard**
-   - 개인정보 포함 여부
-   - 민감정보 외부 전송 가능 여부
-   - 자동 답변 가능/불가능 판단
-   - Human Review 필요 여부
+   - Detect personal or sensitive information.
+   - Determine whether sensitive data may be sent to external services.
+   - Decide whether an automated response is permitted.
+   - Determine whether human review is required.
 
 7. **Workflow Execution**
-   - 티켓 생성
-   - Slack/Teams/Email 알림
-   - CRM/그룹웨어 업데이트
-   - 승인 큐 등록
+   - Create tickets.
+   - Send Slack, Teams, or email notifications.
+   - Update CRM and groupware systems.
+   - Add the workflow to an approval queue.
 
-## 데이터 저장소
+## Data Stores
 
-| 저장소 | 용도 |
+| Store | Purpose |
 |---|---|
-| PostgreSQL | 케이스, 사용자, 감사로그, 워크플로 상태 |
-| Object Storage | 원본 미디어, 파생 산출물, 리포트 |
-| Redis | 비동기 큐, 단기 캐시, rate limit |
-| Vector DB | 지식문서 임베딩, 과거 케이스 검색 |
+| PostgreSQL | Cases, users, audit logs, and workflow state |
+| Object Storage | Original media, derived artifacts, and reports |
+| Redis | Asynchronous queues, short-term caching, and rate limiting |
+| Vector DB | Knowledge-document embeddings and historical case retrieval |
 
-## 확장 포인트
+## Extension Points
 
-- `providers/asr.py`: Whisper, Deepgram, Naver Clova, Azure Speech 등으로 교체
-- `providers/vision.py`: GPT-4o, Gemini, Claude Vision, Qwen2.5-VL, 자체 VLM 교체
-- `providers/llm.py`: OpenAI, Azure OpenAI, Claude, local vLLM 교체
-- `providers/vectorstore.py`: pgvector, Weaviate, Pinecone, Milvus 교체
-- `services/workflow_engine.py`: Jira, Zendesk, ServiceNow, 그룹웨어 연동
+- `providers/asr.py`: replace with Whisper, Deepgram, Naver Clova, Azure Speech, or another ASR provider.
+- `providers/vision.py`: replace with GPT-4o, Gemini, Claude Vision, Qwen2.5-VL, or an internal VLM.
+- `providers/llm.py`: replace with OpenAI, Azure OpenAI, Claude, or local vLLM.
+- `providers/vectorstore.py`: replace with pgvector, Weaviate, Pinecone, or Milvus.
+- `services/workflow_engine.py`: integrate Jira, Zendesk, ServiceNow, or enterprise groupware.
 
-## 권장 운영 구성
+## Recommended Production Topology
 
-- API: stateless FastAPI replicas
-- Worker: media type별 분리 queue
-- GPU Worker: 영상/VLM/ASR 전용
-- DB: managed PostgreSQL + PITR
-- Object Storage: S3 compatible with lifecycle rule
-- Observability: OpenTelemetry + Prometheus + Grafana
-- Security: WAF, private subnet, KMS, Vault/Secrets Manager
-
+- API: stateless FastAPI replicas.
+- Workers: separate queues by media type.
+- GPU workers: dedicated to video, VLM, and ASR workloads.
+- Database: managed PostgreSQL with point-in-time recovery (PITR).
+- Object storage: S3-compatible storage with lifecycle policies.
+- Observability: OpenTelemetry, Prometheus, and Grafana.
+- Security: WAF, private subnets, KMS, and Vault or a managed secrets service.
