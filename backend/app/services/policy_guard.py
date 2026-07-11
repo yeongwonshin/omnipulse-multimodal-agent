@@ -7,8 +7,18 @@ class PolicyGuard:
         notes = []
         if result.pii_types:
             notes.append(f"PII masked before downstream processing: {', '.join(result.pii_types)}")
-        if any(keyword in text for keyword in ["주민등록번호", "계좌", "비밀번호"]):
-            notes.append("민감정보 가능성이 있어 Human Review를 권장합니다.")
+        sensitive_terms = [
+            "national id",
+            "social security",
+            "bank account",
+            "password",
+            "주민등록번호",
+            "계좌",
+            "비밀번호",
+        ]
+        lowered = text.casefold()
+        if any(keyword in lowered for keyword in sensitive_terms):
+            notes.append("Potentially sensitive information detected; human review is required.")
         return result.text, notes
 
     def require_human_review(self, risk_score: float, policy_notes: list[str]) -> bool:
