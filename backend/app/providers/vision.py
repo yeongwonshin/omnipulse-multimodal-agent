@@ -13,14 +13,16 @@ class VisionResult:
 class MockVisionProvider:
     def analyze_media(self, filename: str, data: bytes) -> VisionResult:
         lowered = filename.lower()
-        if any(token in lowered for token in ["road", "pothole", "도로"]):
-            caption = "도로 표면 파손과 보행자/차량 통행 위험 가능성이 보입니다."
-            objects = ["도로", "차량", "파손 구역"]
-            events = ["시설물 파손", "안전 위험"]
+        if any(token in lowered for token in ["road", "pothole", "street", "도로"]):
+            caption = (
+                "Visible road-surface damage may create a safety risk for vehicles and pedestrians."
+            )
+            objects = ["road", "vehicle", "damaged area"]
+            events = ["infrastructure damage", "safety risk"]
         else:
-            caption = f"{filename}에서 업무 판단에 필요한 시각적 단서가 추출되었습니다."
-            objects = ["사람", "시설물", "문서 또는 장면"]
-            events = ["상황 증거", "추가 확인 필요"]
+            caption = f"Operationally relevant visual evidence was extracted from {filename}."
+            objects = ["person", "facility", "document or scene"]
+            events = ["supporting evidence", "follow-up recommended"]
         return VisionResult(
             caption=caption,
             objects=objects,
