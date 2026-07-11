@@ -10,8 +10,8 @@ settings = get_settings()
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.1.0",
-    description="Commercial-grade multimodal agent service for video, audio, and text workflows.",
+    version="1.0.0",
+    description="Evidence-backed multimodal case intelligence for operational workflows.",
 )
 
 app.add_middleware(
@@ -33,7 +33,7 @@ def health() -> HealthResponse:
     return HealthResponse(
         ok=True,
         service=settings.app_name,
-        version="0.1.0",
+        version="1.0.0",
         providers={
             "llm": settings.llm_provider,
             "asr": settings.asr_provider,
