@@ -13,24 +13,32 @@ class AgentOrchestrator:
         self.policy = PolicyGuard()
         self.workflow = WorkflowEngine()
 
-    def run(self, tenant_id: str, title: str, artifacts: list[Artifact], evidence: list[Evidence]) -> AgentPlan:
+    def run(
+        self,
+        tenant_id: str,
+        title: str,
+        artifacts: list[Artifact],
+        evidence: list[Evidence],
+    ) -> AgentPlan:
         risk_level, risk_score = score_risk(evidence)
         query = f"{title}\n" + "\n".join(item.claim for item in evidence)
         hits = self.vectorstore.search(query=query, tenant_id=tenant_id)
         policy_context = "\n".join(f"- {hit.title}: {hit.content}" for hit in hits)
         llm_response = self.llm.complete(
-            system="You are a commercial multimodal operations agent.",
+            system="You are a multimodal operations intelligence agent.",
             prompt=f"Title: {title}\nEvidence:\n{query}\nPolicies:\n{policy_context}",
         )
         actions = self.workflow.build_actions(risk_level, title)
         steps = self.workflow.build_steps(risk_level)
-        policy_notes = [f"Grounded on knowledge doc: {hit.title}" for hit in hits]
-        requires_review = self.policy.require_human_review(risk_score, policy_notes if risk_level in {RiskLevel.high, RiskLevel.critical} else [])
+        policy_notes = [f"Grounded on knowledge source: {hit.title}" for hit in hits]
+        review_context = policy_notes if risk_level in {RiskLevel.high, RiskLevel.critical} else []
+        requires_review = self.policy.require_human_review(risk_score, review_context)
 
         answer_draft = (
-            "안녕하세요. 접수해주신 내용은 확인되었습니다. 첨부된 자료와 입력 내용을 종합한 결과, "
-            "담당 부서 검토 및 필요한 경우 현장/추가 확인 절차가 진행될 예정입니다. "
-            "처리 과정에서 개인정보가 포함된 자료는 비식별화하여 안전하게 관리하겠습니다."
+            "Thank you for submitting this case. We have reviewed the information and supporting "
+            "evidence provided. The case will be routed to the responsible team for verification and "
+            "the appropriate follow-up action. Any personal information contained in the submitted "
+            "materials will be protected during processing."
         )
         return AgentPlan(
             case_summary=llm_response.text,
