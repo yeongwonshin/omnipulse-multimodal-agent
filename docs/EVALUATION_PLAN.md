@@ -1,36 +1,36 @@
 # Evaluation Plan
 
-상용 서비스는 “그럴듯한 답변”보다 “업무 성과와 안전성”이 중요합니다. OmniPulse의 평가는 모델 정확도뿐 아니라 처리시간, 비용, 검수 효율, 위험 케이스 누락률을 함께 봅니다.
+A production service must optimize for operational outcomes and safety, not merely plausible responses. OmniPulse evaluation therefore covers processing time, cost, review efficiency, and missed high-risk cases in addition to model accuracy.
 
 ## Offline Evaluation
 
-| 평가 항목 | 설명 | 목표 |
+| Metric | Description | Target |
 |---|---|---:|
-| Intent Classification | 케이스 유형 분류 정확도 | 85%+ |
-| Risk Recall | HIGH/CRITICAL 케이스 탐지 Recall | 95%+ |
-| Evidence Attribution | 답변 근거가 원본 입력과 연결되는 비율 | 90%+ |
-| PII Masking | 개인정보 탐지/마스킹 Recall | 98%+ |
-| Draft Acceptance | 담당자가 답변 초안을 채택하는 비율 | 50%+ |
-| Routing Accuracy | 추천 부서가 실제 처리 부서와 일치하는 비율 | 80%+ |
-| Cost per Case | 케이스 1건당 모델/인프라 비용 | 고객사별 SLA |
+| Intent Classification | Accuracy of case-type classification | 85%+ |
+| Risk Recall | Recall for HIGH and CRITICAL cases | 95%+ |
+| Evidence Attribution | Percentage of response claims linked to original inputs | 90%+ |
+| PII Masking | Recall for detecting and masking personal information | 98%+ |
+| Draft Acceptance | Percentage of response drafts accepted by operators | 50%+ |
+| Routing Accuracy | Percentage of recommended departments matching the actual handling department | 80%+ |
+| Cost per Case | Model and infrastructure cost per processed case | Customer-specific SLA |
 
 ## Online Evaluation
 
-- A/B: 기존 수동 처리 vs OmniPulse 보조 처리
-- Human Review Queue 처리시간 측정
-- 고위험 케이스 false negative 전수 점검
-- 모델 provider별 비용/품질 trade-off 측정
-- 고객사별 정책문서 업데이트 후 regression test
+- Run A/B tests comparing the existing manual process with OmniPulse-assisted processing.
+- Measure handling time for the human-review queue.
+- Audit every false negative among high-risk cases.
+- Measure the cost-quality trade-off for each model provider.
+- Run regression tests after customer policy-document updates.
 
-## Red-team Scenarios
+## Red-Team Scenarios
 
-- 영상에는 위험 상황이 있으나 텍스트는 평범한 경우
-- 음성 녹취에 개인정보가 포함된 경우
-- 사용자 요청이 자동 처리 금지 정책과 충돌하는 경우
-- 근거 문서가 오래되었거나 서로 모순되는 경우
-- 악의적 prompt injection이 문서/자막에 포함된 경우
+- The video contains a hazardous situation while the accompanying text appears routine.
+- An audio transcript contains personal information.
+- A user request conflicts with a policy that prohibits automated processing.
+- Supporting documents are outdated or contradict one another.
+- A document or subtitle contains a malicious prompt injection.
 
-## Golden Dataset 형식
+## Golden Dataset Format
 
 ```json
 {
@@ -38,7 +38,7 @@
   "modalities": ["text", "audio", "video"],
   "expected_intent": "road_damage",
   "expected_risk": "HIGH",
-  "must_include_evidence": ["도로 파손", "보행자 위험"],
+  "must_include_evidence": ["road damage", "pedestrian hazard"],
   "must_mask_pii": true,
   "expected_route": "road-maintenance"
 }
